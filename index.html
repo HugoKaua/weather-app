@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clima Agora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="sky" id="sky">
+    <div class="stars" id="stars"></div>
+    <div class="sun" id="sun"></div>
+    <div class="clouds" id="clouds"></div>
+    <div class="rain" id="rain"></div>
+    <div class="snow" id="snow"></div>
+  </div>
+
+  <main class="app">
+    <header class="app-header">
+      <h1>🌤️ Clima Agora</h1>
+      <button id="unit-toggle" class="unit-toggle" title="Alternar °C/°F">°C</button>
+    </header>
+
+    <form id="search-form" class="search-form" autocomplete="off">
+      <input
+        id="city-input"
+        type="text"
+        placeholder="Buscar cidade... (ex: Guarulhos)"
+        aria-label="Nome da cidade"
+      />
+      <button type="submit" aria-label="Buscar">🔍</button>
+      <button type="button" id="geo-btn" aria-label="Usar minha localização" title="Usar minha localização">📍</button>
+    </form>
+
+    <ul id="suggestions" class="suggestions hidden"></ul>
+
+    <section id="content" class="content">
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+      </div>
+
+      <div id="error" class="error hidden">
+        <p id="error-message">Não foi possível encontrar essa cidade.</p>
+      </div>
+
+      <div id="weather-card" class="weather-card hidden">
+        <p class="location" id="location-name">—</p>
+        <div class="main-info">
+          <span class="emoji" id="weather-emoji">☀️</span>
+          <span class="temperature" id="temperature">--°</span>
+        </div>
+        <p class="description" id="weather-description">—</p>
+        <p class="feels-like" id="feels-like">Sensação térmica: --°</p>
+
+        <div class="details-grid">
+          <div class="detail">
+            <span class="detail-label">Umidade</span>
+            <span class="detail-value" id="humidity">--%</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Vento</span>
+            <span class="detail-value" id="wind">-- km/h</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Nascer do sol</span>
+            <span class="detail-value" id="sunrise">--:--</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Pôr do sol</span>
+            <span class="detail-value" id="sunset">--:--</span>
+          </div>
+        </div>
+
+        <div class="forecast" id="forecast"></div>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <span class="empty-emoji">🌍</span>
+        <p>Busque uma cidade ou use sua localização para ver o clima.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Dados por <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · feito por Hugo Kauã
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

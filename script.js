@@ -136,13 +136,23 @@ function renderSuggestions(cities) {
 }
 
 let debounceTimer;
+let suggestionRequest = 0;
+
+// Descarta sugestões pendentes para a lista não reabrir sobre o resultado
+function cancelSuggestions() {
+  clearTimeout(debounceTimer);
+  suggestionRequest++;
+  el.suggestions.classList.add("hidden");
+}
+
 el.input.addEventListener("input", () => {
   clearTimeout(debounceTimer);
+  const request = ++suggestionRequest;
   const query = el.input.value;
   debounceTimer = setTimeout(async () => {
     try {
       const cities = await searchCities(query);
-      renderSuggestions(cities);
+      if (request === suggestionRequest) renderSuggestions(cities);
     } catch {
       el.suggestions.classList.add("hidden");
     }
@@ -158,7 +168,7 @@ document.addEventListener("click", (e) => {
 // ---------- Busca do clima ----------
 async function loadWeather(lat, lon, label) {
   showOnly(el.loading);
-  el.suggestions.classList.add("hidden");
+  cancelSuggestions();
 
   try {
     const params = new URLSearchParams({
@@ -232,6 +242,7 @@ el.form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const query = el.input.value.trim();
   if (!query) return;
+  cancelSuggestions();
 
   showOnly(el.loading);
   try {

@@ -47,15 +47,22 @@ const WEATHER_MAP = {
   51: { emoji: "🌦️", desc: "garoa leve", sky: "rainy" },
   53: { emoji: "🌦️", desc: "garoa moderada", sky: "rainy" },
   55: { emoji: "🌧️", desc: "garoa forte", sky: "rainy" },
+  56: { emoji: "🌧️", desc: "garoa congelante leve", sky: "rainy" },
+  57: { emoji: "🌧️", desc: "garoa congelante forte", sky: "rainy" },
   61: { emoji: "🌦️", desc: "chuva leve", sky: "rainy" },
   63: { emoji: "🌧️", desc: "chuva moderada", sky: "rainy" },
   65: { emoji: "🌧️", desc: "chuva forte", sky: "rainy" },
+  66: { emoji: "🌧️", desc: "chuva congelante leve", sky: "rainy" },
+  67: { emoji: "🌧️", desc: "chuva congelante forte", sky: "rainy" },
   71: { emoji: "🌨️", desc: "neve leve", sky: "snowy" },
   73: { emoji: "🌨️", desc: "neve moderada", sky: "snowy" },
   75: { emoji: "❄️", desc: "neve forte", sky: "snowy" },
+  77: { emoji: "🌨️", desc: "grãos de neve", sky: "snowy" },
   80: { emoji: "🌦️", desc: "pancadas de chuva leves", sky: "rainy" },
   81: { emoji: "🌧️", desc: "pancadas de chuva moderadas", sky: "rainy" },
   82: { emoji: "⛈️", desc: "pancadas de chuva fortes", sky: "rainy" },
+  85: { emoji: "🌨️", desc: "pancadas de neve leves", sky: "snowy" },
+  86: { emoji: "❄️", desc: "pancadas de neve fortes", sky: "snowy" },
   95: { emoji: "⛈️", desc: "trovoada", sky: "rainy" },
   96: { emoji: "⛈️", desc: "trovoada com granizo", sky: "rainy" },
   99: { emoji: "⛈️", desc: "trovoada forte com granizo", sky: "rainy" },
@@ -201,7 +208,8 @@ function renderForecast(daily) {
   el.forecast.innerHTML = "";
   // pula o dia 0 (hoje) e mostra os próximos 5
   for (let i = 1; i < daily.time.length; i++) {
-    const date = new Date(daily.time[i]);
+    // "AAAA-MM-DD" puro é lido como UTC e, no Brasil, cairia no dia anterior
+    const date = new Date(`${daily.time[i]}T00:00`);
     const info = weatherInfo(daily.weather_code[i]);
     const dayEl = document.createElement("div");
     dayEl.className = "forecast-day";

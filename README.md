@@ -4,6 +4,8 @@ Aplicativo web de clima com visual moderno, fundo animado que muda de acordo com
 
 Criado como projeto de portfólio para praticar consumo de API (fetch/async), manipulação de DOM e animações CSS.
 
+**▶ [Abrir o app](https://hugokaua.github.io/weather-app/)**
+
 ## ✨ Funcionalidades
 
 - **Busca de cidade** com autocomplete (via API de geocoding gratuita)
